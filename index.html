@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS // Personal HQ</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --cyan: #00f5ff;
+      --pink: #ff00a8;
+      --green: #39ff14;
+      --bg: #020b18;
+      --panel: rgba(0, 20, 40, 0.7);
+      --border: rgba(0, 245, 255, 0.2)
+    }
+
+    body {
+      background: var(--bg);
+      color: #c8d8e8;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 4px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 40px 0 20px;
+      position: relative
+    }
+
+    header h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+      letter-spacing: 4px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        filter: brightness(1)
+      }
+
+      to {
+        filter: brightness(1.3)
+      }
+    }
+
+    .subtitle {
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--green);
+      font-size: 1rem;
+      margin: 10px 0 20px;
+      letter-spacing: 2px;
+    }
+
+    .subtitle::before {
+      content: '> '
+    }
+
+    .subtitle::after {
+      content: '_';
+      animation: blink 1s step-end infinite
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), var(--cyan), transparent);
+      margin: 10px 0;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* PANEL */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      transition: transform .3s, border-color .3s;
+      padding: 20px;
+    }
+
+    .panel:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan)
+    }
+
+    .panel-tag {
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      background: var(--bg);
+      color: var(--pink);
+      padding: 2px 8px;
+      border: 1px solid var(--pink);
+      letter-spacing: 2px;
+    }
+
+    /* GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px
+    }
+
+    @media(max-width:768px) {
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* PROFILE */
+    .profile-card {
+      display: flex;
+      gap: 24px;
+      align-items: center
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 20px var(--cyan);
+      background: linear-gradient(135deg, #0a2a4a, #1a0a3a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(255, 0, 168, 0.1));
+      animation: avatarPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes avatarPulse {
+
+      0%,
+      100% {
+        opacity: 0
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    .profile-info h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.4rem;
+      color: var(--cyan);
+      margin-bottom: 4px
+    }
+
+    .profile-info .handle {
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--pink);
+      font-size: 0.85rem;
+      margin-bottom: 8px
+    }
+
+    .profile-info p {
+      color: #8a9bb0;
+      font-size: 0.9rem;
+      line-height: 1.5
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 12px
+    }
+
+    .stat {
+      text-align: center
+    }
+
+    .stat-val {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2rem;
+      color: var(--green);
+      font-weight: 700
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: #5a7a8a;
+      font-family: 'Share Tech Mono', monospace;
+      letter-spacing: 1px
+    }
+
+    /* METRICS */
+    .metric {
+      text-align: center;
+      padding: 16px
+    }
+
+    .metric-val {
+      font-family: 'Orbitron', monospace;
+      font-size: 2rem;
+      font-weight: 700
+    }
+
+    .metric-lbl {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: #5a7a8a;
+      letter-spacing: 1px;
+      margin-top: 4px
+    }
+
+    .metric-bar {
+      height: 4px;
+      background: rgba(0, 245, 255, 0.1);
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 1.5s ease
+    }
+
+    /* GOALS */
+    .goal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 18px;
+      transition: transform .3s, border-color .3s;
+    }
+
+    .goal-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink)
+    }
+
+    .goal-cat {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .goal-card h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      color: #e0f0ff;
+      margin-bottom: 6px
+    }
+
+    .goal-card p {
+      color: #6a8a9a;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-bottom: 12px
+    }
+
+    .progress-wrap {
+      margin-bottom: 8px
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      margin-bottom: 4px
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      animation: fillBar 2s ease forwards;
+      width: 0
+    }
+
+    @keyframes fillBar {
+      to {
+        width: var(--w)
+      }
+    }
+
+    .goal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px
+    }
+
+    .deadline {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: #5a7a8a
+    }
+
+    /* TASKS */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.05);
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .task-item:hover {
+      background: rgba(0, 245, 255, 0.04)
+    }
+
+    .task-item.done {
+      opacity: .4
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through
+    }
+
+    .task-check {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--cyan);
+      border-radius: 2px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--cyan);
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 0.9rem
+    }
+
+    .badge {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      border-radius: 2px;
+      letter-spacing: 1px;
+    }
+
+    .badge.high {
+      background: rgba(255, 0, 168, 0.2);
+      color: var(--pink);
+      border: 1px solid rgba(255, 0, 168, 0.4)
+    }
+
+    .badge.med {
+      background: rgba(0, 245, 255, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 245, 255, 0.3)
+    }
+
+    .badge.low {
+      background: rgba(57, 255, 20, 0.1);
+      color: var(--green);
+      border: 1px solid rgba(57, 255, 20, 0.3)
+    }
+
+    /* TERMINAL */
+    .terminal {
+      background: #000d1a;
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 4px;
+      padding: 16px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      min-height: 180px;
+    }
+
+    .term-header {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%
+    }
+
+    .dot.r {
+      background: #ff5f56
+    }
+
+    .dot.y {
+      background: #ffbd2e
+    }
+
+    .dot.g {
+      background: #27c93f
+    }
+
+    .term-title {
+      color: #5a7a8a;
+      margin-left: 8px;
+      font-size: 0.7rem
+    }
+
+    .log-line {
+      margin: 3px 0;
+      opacity: 0;
+      animation: fadeIn .3s ease forwards
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1
+      }
+    }
+
+    .log-time {
+      color: #3a5a6a
+    }
+
+    .log-sys {
+      color: var(--green)
+    }
+
+    .log-info {
+      color: var(--cyan)
+    }
+
+    .log-warn {
+      color: #ffa500
+    }
+
+    .term-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--cyan);
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+      margin-left: 4px
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      color: var(--cyan);
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '//';
+      color: var(--pink);
+      margin-right: 4px
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 30px;
+      border-top: 1px solid rgba(0, 245, 255, 0.1);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: #2a4a5a;
+    }
+
+    /* PULSE */
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 5px currentColor
+      }
+
+      50% {
+        box-shadow: 0 0 15px currentColor
+      }
+    }
+
+    .pulse {
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    /* ── NAV BAR CYBERPUNK ── */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2, 11, 24, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 245, 255, 0.18);
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 20px;
+      margin-bottom: 0;
+    }
+
+    .nav-btn {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      padding: 8px 22px;
+      background: transparent;
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      color: #5a8a9a;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.08), rgba(255, 0, 168, 0.08));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .nav-btn:hover {
+      border-color: rgba(0, 245, 255, 0.6);
+      color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.2);
+    }
+
+    .nav-btn:hover::before {
+      opacity: 1;
+    }
+
+    .nav-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 245, 255, 0.08);
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.25), inset 0 0 10px rgba(0, 245, 255, 0.05);
+    }
+
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    /* ── TAB PANELS ── */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ── MIS MATERIAS VIEW ── */
+    .materias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .materia-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .materia-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent, var(--cyan));
+      box-shadow: 0 0 10px var(--accent, var(--cyan));
+    }
+
+    .materia-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent, var(--cyan));
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 245, 255, 0.1);
+    }
+
+    .materia-icon {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .materia-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.95rem;
+      color: var(--accent, var(--cyan));
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .materia-desc {
+      font-size: 0.82rem;
+      color: #6a8a9a;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .materia-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.68rem;
+      color: #5a7a8a;
+      margin-bottom: 4px;
+    }
+
+    /* ── MI CARRERA VIEW ── */
+    .carrera-hero {
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.06), rgba(255, 0, 168, 0.06));
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      border-radius: 6px;
+      padding: 36px;
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carrera-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(0, 245, 255, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(255, 0, 168, 0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .carrera-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .carrera-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .carrera-sub {
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--green);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+
+    .semestres-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .semestre-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .semestre-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink);
+    }
+
+    .semestre-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      color: var(--pink);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .semestre-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .semestre-card ul li {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: #8a9bb0;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .semestre-card ul li::before {
+      content: '▸';
+      color: var(--cyan);
+      font-size: 0.6rem;
+    }
+
+    /* ── HW TRACKER MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 6, 15, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: rgba(2, 12, 28, 0.95);
+      border: 1px solid var(--accent-color, var(--cyan));
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.15), inset 0 0 15px rgba(0, 245, 255, 0.05);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 650px;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      padding: 24px;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #8a9bb0;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+      box-shadow: 0 0 8px var(--pink);
+    }
+
+    .modal-header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+      padding-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.4rem;
+      color: var(--accent-color, var(--cyan));
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-subtitle {
+      font-family: 'Share Tech Mono', monospace;
+      color: #6a8a9a;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* HW LIST */
+    .hw-list-section {
+      margin-bottom: 24px;
+    }
+
+    .hw-list-header {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      color: var(--accent-color, var(--cyan));
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .hw-list::-webkit-scrollbar,
+    .modal-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .hw-list::-webkit-scrollbar-track,
+    .modal-content::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .hw-list::-webkit-scrollbar-thumb,
+    .modal-content::-webkit-scrollbar-thumb {
+      background: rgba(0, 245, 255, 0.2);
+      border-radius: 3px;
+    }
+
+    .hw-item {
+      background: rgba(0, 20, 40, 0.4);
+      border: 1px solid rgba(0, 245, 255, 0.08);
+      border-left: 3px solid var(--accent-color, var(--cyan));
+      border-radius: 4px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+
+    .hw-item:hover {
+      background: rgba(0, 245, 255, 0.03);
+      border-color: rgba(0, 245, 255, 0.2);
+    }
+
+    .hw-item-left {
+      flex: 1;
+    }
+
+    .hw-item-title {
+      font-size: 0.88rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      color: #e2f0fd;
+    }
+
+    .hw-item-meta {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.68rem;
+      color: #5a7a8a;
+      margin-top: 2px;
+    }
+
+    .hw-item-right {
+      text-align: right;
+    }
+
+    .hw-item-grade {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .hw-empty-msg {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: #4a677d;
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 20, 40, 0.2);
+      border: 1px dashed rgba(0, 245, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    /* HW FORM */
+    .hw-form-section {
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+    }
+
+    .hw-form-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      color: var(--accent-color, var(--cyan));
+      margin-bottom: 12px;
+    }
+
+    .hw-form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .hw-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hw-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hw-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: #5a7a8a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hw-input {
+      background: rgba(0, 10, 25, 0.6);
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      border-radius: 3px;
+      color: #e0f0ff;
+      padding: 8px 12px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .hw-input:focus {
+      border-color: var(--accent-color, var(--cyan));
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.15);
+      background: rgba(0, 15, 35, 0.8);
+    }
+
+    .hw-submit-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--accent-color, var(--cyan));
+      color: var(--accent-color, var(--cyan));
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      padding: 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.25s;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .hw-submit-btn:hover {
+      background: rgba(0, 245, 255, 0.08);
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.25);
+    }
+
+    @media(max-width:600px) {
+      .nav-btn {
+        font-size: 0.6rem;
+        padding: 7px 12px;
+        letter-spacing: 1px;
+      }
+    }
+
+    /* ── HW IMAGES AND ACTIONS ── */
+    .hw-item-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: rgba(0, 10, 25, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .hw-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hw-item-thumb:hover {
+      border-color: var(--accent-color, var(--cyan));
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .hw-item-thumb.empty {
+      border: 1px dashed rgba(0, 245, 255, 0.3);
+      font-size: 0.8rem;
+      color: rgba(0, 245, 255, 0.6);
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .hw-item-thumb.empty:hover {
+      background: rgba(0, 245, 255, 0.08);
+      border-style: solid;
+      color: var(--accent-color, var(--cyan));
+    }
+
+    .hw-item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .hw-action-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: #8a9bb0;
+      cursor: pointer;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .hw-action-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .hw-action-btn.edit {
+      border-color: rgba(0, 245, 255, 0.3);
+      color: var(--cyan);
+    }
+
+    .hw-action-btn.edit:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 8px rgba(0, 245, 255, 0.4);
+      background: rgba(0, 245, 255, 0.05);
+    }
+
+    .hw-action-btn.delete {
+      border-color: rgba(255, 0, 168, 0.3);
+      color: var(--pink);
+    }
+
+    .hw-action-btn.delete:hover {
+      border-color: var(--pink);
+      box-shadow: 0 0 8px rgba(255, 0, 168, 0.4);
+      background: rgba(255, 0, 168, 0.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ CYBERPUNK NAVIGATION BAR ══ -->
+  <nav class="nav-bar" role="navigation" aria-label="Menu principal">
+    <button class="nav-btn active" id="btn-dashboard" onclick="showTab('dashboard')">⬡ DASHBOARD</button>
+    <button class="nav-btn" id="btn-materias" onclick="showTab('materias')">📚 MIS MATERIAS</button>
+    <button class="nav-btn" id="btn-carrera" onclick="showTab('carrera')">🎓 MI CARRERA</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--  TAB 1 : DASHBOARD (contenido original)   -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="tab-panel active" id="tab-dashboard">
+
+      <!-- HEADER -->
+      <header>
+        <h1>NEXUS PROTOCOL</h1>
+        <p class="subtitle">Sistema de control personal v2.4.1 — 2026</p>
+        <div class="divider"></div>
+      </header>
+
+      <!-- PROFILE + METRICS -->
+      <section>
+        <div class="grid-2">
+          <div class="panel">
+            <span class="panel-tag">PERFIL.dat</span>
+            <div class="profile-card">
+              <div class="avatar pulse" id="profile-avatar" style="color:var(--cyan)">⬡</div>
+              <div class="profile-info">
+                <h2 id="profile-name">Diego Antúnez</h2>
+                <div class="handle" id="profile-handle">@diego.antunez · DEV_OPS</div>
+                <p id="profile-bio">Desarrollador de programas creador de codigos futuro ingeniero mecatronico con enfoque en robotica y sistemas automatizados</p>
+                <div style="margin-top: 8px; display: flex; gap: 8px;">
+                  <button type="button" class="hw-action-btn edit" style="width: auto; padding: 2px 8px; font-size: 0.65rem; height: auto;" onclick="openProfileEditModal()" title="Editar Perfil">✎ CONFIGURAR PERFIL</button>
+                </div>
+                <div class="profile-stats">
+                  <div class="stat">
+                    <div class="stat-val">125</div>
+                    <div class="stat-lbl">COMMITS</div>
+                  </div>
+                  <div class="stat">
+                    <div class="stat-val">10</div>
+                    <div class="stat-lbl">PROYECTOS</div>
+                  </div>
+                  <div class="stat">
+                    <div class="stat-val">100%</div>
+                    <div class="stat-lbl">UPTIME</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <span class="panel-tag">STATUS.sys</span>
+            <div style="padding:8px 0">
+              <div
+                style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;color:#5a7a8a;margin-bottom:12px;letter-spacing:2px">
+                INDICADORES CRÍTICOS</div>
+              <div id="hpBar" style="margin-bottom:12px">
+                <div
+                  style="display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:0.7rem;margin-bottom:4px">
+                  <span style="color:var(--green)">ENERGÍA</span><span style="color:var(--green)">87%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="--w:87%;background:linear-gradient(90deg,var(--green),#00ff88)">
+                  </div>
+                </div>
+              </div>
+              <div style="margin-bottom:12px">
+                <div
+                  style="display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:0.7rem;margin-bottom:4px">
+                  <span style="color:var(--cyan)">ENFOQUE</span><span style="color:var(--cyan)">72%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="--w:72%;background:linear-gradient(90deg,var(--cyan),#0088ff)">
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div
+                  style="display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:0.7rem;margin-bottom:4px">
+                  <span style="color:var(--pink)">CARGA</span><span style="color:var(--pink)">64%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="--w:64%;background:linear-gradient(90deg,var(--pink),#ff0055)">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METRICS ROW -->
+      <section>
+        <div class="panel" style="padding:10px">
+          <span class="panel-tag">METRICAS.log</span>
+          <div class="grid-4" style="margin-top:10px">
+            <div class="metric">
+              <div class="metric-val" style="color:var(--cyan)">73%</div>
+              <div class="metric-lbl">PROGRESO ANUAL</div>
+              <div class="metric-bar">
+                <div class="progress-fill" style="--w:73%;background:var(--cyan)"></div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" style="color:var(--green)">06</div>
+              <div class="metric-lbl">METAS ACTIVAS</div>
+              <div class="metric-bar">
+                <div class="progress-fill" style="--w:60%;background:var(--green)"></div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" style="color:var(--pink)">18</div>
+              <div class="metric-lbl">TAREAS PENDIENTES</div>
+              <div class="metric-bar">
+                <div class="progress-fill" style="--w:45%;background:var(--pink)"></div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" style="color:#ffa500">🔥 21</div>
+              <div class="metric-lbl">RACHA DE DÍAS</div>
+              <div class="metric-bar">
+                <div class="progress-fill" style="--w:70%;background:#ffa500"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GOALS -->
+      <section>
+        <div class="section-title">METAS PRINCIPALES</div>
+        <div class="grid-3">
+          <div class="goal-card">
+            <div class="goal-cat" style="color:var(--cyan)">[ TECNOLOGÍA ]</div>
+            <h3>Dominar la programación orientada a objetos</h3>
+            <p>completar la pagina web en creacion y ponerla en linea.</p>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Avance</span><span style="color:var(--cyan)">50%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="--w:50%;background:linear-gradient(90deg,var(--cyan),#0088ff)"></div>
+              </div>
+            </div>
+            <div class="goal-footer"><span class="deadline">⏱ 2026-08-31</span></div>
+          </div>
+          <div class="goal-card">
+            <div class="goal-cat" style="color:var(--pink)">[ NEGOCIO ]</div>
+            <h3>Lanzar pagina web y comerciarla </h3>
+            <p>Desarrollar y lanzar al mercado una solución para el sitio web de robotica.</p>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Avance</span><span style="color:var(--pink)">20%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="--w:20%;background:linear-gradient(90deg,var(--pink),#ff0055)"></div>
+              </div>
+            </div>
+            <div class="goal-footer"><span class="deadline">⏱ 2026-10-15</span></div>
+          </div>
+          <div class="goal-card">
+            <div class="goal-cat" style="color:var(--green)">[ SALUD ]</div>
+            <h3>MI PAGINA WEB Y COMERCIO EN LINEA 2026</h3>
+            <p>Completar mi pagina web y comercio en linea con tiempo menor a 4:30 hrs de entrenamiento progresivo.</p>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Avance</span><span style="color:var(--green)">55%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="--w:55%;background:linear-gradient(90deg,var(--green),#00ff88)"></div>
+              </div>
+            </div>
+            <div class="goal-footer"><span class="deadline">⏱ 2026-11-01</span></div>
+          </div>
+          <div class="goal-card">
+            <div class="goal-cat" style="color:#ffa500">[ FINANZAS ]</div>
+            <h3>Fondo Emergencia</h3>
+            <p>Acumular 6 meses de gastos en cuenta de ahorro líquida de alta disponibilidad.</p>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Avance</span><span style="color:#ffa500">80%</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="--w:80%;background:linear-gradient(90deg,#ffa500,#ff6600)"></div>
+              </div>
+            </div>
+            <div class="goal-footer"><span class="deadline">⏱ 2026-07-01</span></div>
+          </div>
+          <div class="goal-card">
+            <div class="goal-cat" style="color:var(--cyan)">[ APRENDIZAJE ]</div>
+            <h3>12 Libros sobre como programar</h3>
+            <p>Leer al menos 12 libros técnicos y de desarrollo personal durante el año 2026.</p>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Avance</span><span style="color:var(--cyan)">3/12</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="--w:25%;background:linear-gradient(90deg,var(--cyan),#0088ff)"></div>
+              </div>
+            </div>
+            <div class="goal-footer"><span class="deadline">⏱ 2026-12-31</span></div>
+          </div>
+          <div class="goal-card">
+            <div class="goal-cat" style="color:var(--pink)">[ COMUNIDAD ]</div>
+            <h3>10 Contribuciones a mis compañeros de clase</h3>
+            <p>Realizar 10 contribuciones a proyectos open source con impacto real en la comunidad.</p>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Avance</span><span style="color:var(--pink)">4/10</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="--w:40%;background:linear-gradient(90deg,var(--pink),#ff0055)"></div>
+              </div>
+            </div>
+            <div class="goal-footer"><span class="deadline">⏱ 2026-12-31</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section>
+        <div class="section-title">COLA DE TAREAS</div>
+        <div class="grid-2">
+          <div class="panel">
+            <span class="panel-tag">SEMANA.queue</span>
+            <div id="tasks-week"></div>
+          </div>
+          <div class="panel">
+            <span class="panel-tag">PENDIENTES.queue</span>
+            <div id="tasks-future"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TERMINAL -->
+      <section>
+        <div class="terminal">
+          <div class="term-header">
+            <div class="dot r"></div>
+            <div class="dot y"></div>
+            <div class="dot g"></div>
+            <span class="term-title">NEXUS-LOG // activity_stream.sh</span>
+          </div>
+          <div id="term-log"></div>
+          <div><span style="color:var(--green)">nexus@hq</span><span style="color:#5a7a8a">:~$</span><span
+              class="term-cursor"></span></div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <div>{ "system": "NEXUS_HQ", "version": "2.4.1", "status": "OPERATIONAL", "uptime": "21d 14h 32m" }</div>
+        <div style="margin-top:8px">// Compilado con ♥ y demasiado café · 2026 Diego Antúnez</div>
+      </footer>
+
+    </div><!-- /tab-dashboard -->
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--  TAB 2 : MIS MATERIAS                     -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-materias">
+      <header style="padding:30px 0 10px">
+        <h1
+          style="font-family:'Orbitron',monospace;font-size:clamp(1.5rem,4vw,2.8rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;animation:glow 2s ease-in-out infinite alternate">
+          MIS MATERIAS</h1>
+        <p class="subtitle">Registro académico 2026 — Semestre activo</p>
+        <div class="divider"></div>
+      </header>
+
+      <div class="materias-grid">
+
+        <!-- MATEMÁTICAS -->
+        <div class="materia-card" style="--accent:var(--cyan)" onclick="openMateriaHw('matematicas')">
+          <span
+            style="position:absolute;top:10px;right:14px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(0,245,255,0.4)">[
+            VER HISTORIAL ]</span>
+          <span class="materia-icon">∑</span>
+          <div class="materia-name">MATEMÁTICAS</div>
+          <p class="materia-desc">Álgebra lineal, cálculo diferencial e integral y ecuaciones diferenciales aplicadas a
+            la ingeniería.</p>
+          <div class="materia-progress-label"><span>RENDIMIENTO</span><span style="color:var(--cyan)"
+              id="grade-val-matematicas">88%</span></div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="grade-bar-matematicas"
+              style="--w:88%;background:linear-gradient(90deg,var(--cyan),#0088ff)"></div>
+          </div>
+        </div>
+
+        <!-- INGLÉS -->
+        <div class="materia-card" style="--accent:#ffa500" onclick="openMateriaHw('ingles')">
+          <span
+            style="position:absolute;top:10px;right:14px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(255,165,0,0.4)">[
+            VER HISTORIAL ]</span>
+          <span class="materia-icon">🇺🇸</span>
+          <div class="materia-name" style="color:#ffa500">INGLÉS</div>
+          <p class="materia-desc">Comprensión lectora, redacción técnica y conversación aplicada al entorno científico y
+            profesional.</p>
+          <div class="materia-progress-label"><span>RENDIMIENTO</span><span style="color:#ffa500"
+              id="grade-val-ingles">75%</span></div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="grade-bar-ingles"
+              style="--w:75%;background:linear-gradient(90deg,#ffa500,#ff6600)"></div>
+          </div>
+        </div>
+
+        <!-- FRANCÉS -->
+        <div class="materia-card" style="--accent:var(--pink)" onclick="openMateriaHw('frances')">
+          <span
+            style="position:absolute;top:10px;right:14px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(255,0,168,0.4)">[
+            VER HISTORIAL ]</span>
+          <span class="materia-icon">🇫🇷</span>
+          <div class="materia-name" style="color:var(--pink)">FRANCÉS</div>
+          <p class="materia-desc">Idioma francés básico-intermedio: gramática, vocabulario técnico y comprensión
+            auditiva.</p>
+          <div class="materia-progress-label"><span>RENDIMIENTO</span><span style="color:var(--pink)"
+              id="grade-val-frances">62%</span></div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="grade-bar-frances"
+              style="--w:62%;background:linear-gradient(90deg,var(--pink),#ff0055)"></div>
+          </div>
+        </div>
+
+        <!-- QUÍMICA -->
+        <div class="materia-card" style="--accent:#a855f7" onclick="openMateriaHw('quimica')">
+          <span
+            style="position:absolute;top:10px;right:14px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(168,85,247,0.4)">[
+            VER HISTORIAL ]</span>
+          <span class="materia-icon">⚗️</span>
+          <div class="materia-name" style="color:#a855f7">QUÍMICA</div>
+          <p class="materia-desc">Química general, orgánica e inorgánica. Reacciones, estequiometría y aplicaciones
+            industriales.</p>
+          <div class="materia-progress-label"><span>RENDIMIENTO</span><span style="color:#a855f7"
+              id="grade-val-quimica">70%</span></div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="grade-bar-quimica"
+              style="--w:70%;background:linear-gradient(90deg,#a855f7,#7c3aed)"></div>
+          </div>
+        </div>
+
+        <!-- BIOLOGÍA -->
+        <div class="materia-card" style="--accent:var(--green)" onclick="openMateriaHw('biologia')">
+          <span
+            style="position:absolute;top:10px;right:14px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(57,255,20,0.4)">[
+            VER HISTORIAL ]</span>
+          <span class="materia-icon">🧬</span>
+          <div class="materia-name" style="color:var(--green)">BIOLOGÍA</div>
+          <p class="materia-desc">Biología celular y molecular, genética, ecosistemas y fundamentos de biotecnología.
+          </p>
+          <div class="materia-progress-label"><span>RENDIMIENTO</span><span style="color:var(--green)"
+              id="grade-val-biologia">80%</span></div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="grade-bar-biologia"
+              style="--w:80%;background:linear-gradient(90deg,var(--green),#00ff88)"></div>
+          </div>
+        </div>
+
+        <!-- GEOGRAFÍA -->
+        <div class="materia-card" style="--accent:#22d3ee" onclick="openMateriaHw('geografia')">
+          <span
+            style="position:absolute;top:10px;right:14px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(34,211,238,0.4)">[
+            VER HISTORIAL ]</span>
+          <span class="materia-icon">🌍</span>
+          <div class="materia-name" style="color:#22d3ee">GEOGRAFÍA</div>
+          <p class="materia-desc">Geografía física y humana, cartografía, sistemas de información geográfica (SIG) y
+            geopolítica.</p>
+          <div class="materia-progress-label"><span>RENDIMIENTO</span><span style="color:#22d3ee"
+              id="grade-val-geografia">68%</span></div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="grade-bar-geografia"
+              style="--w:68%;background:linear-gradient(90deg,#22d3ee,#0ea5e9)"></div>
+          </div>
+        </div>
+
+        <!-- MORFOLOGÍA -->
+        <div class="materia-card" style="--accent:#f472b6" onclick="openMateriaHw('morfologia')">
+          <span
+            style="position:absolute;top:10px;right:14px;font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:rgba(244,114,182,0.4)">[
+            VER HISTORIAL ]</span>
+          <span class="materia-icon">🔬</span>
+          <div class="materia-name" style="color:#f472b6">MORFOLOGÍA</div>
+          <p class="materia-desc">Estudio de la forma y estructura de organismos vivos, anatomía comparada y
+            biomecánica.</p>
+          <div class="materia-progress-label"><span>RENDIMIENTO</span><span style="color:#f472b6"
+              id="grade-val-morfologia">73%</span></div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="grade-bar-morfologia"
+              style="--w:73%;background:linear-gradient(90deg,#f472b6,#ec4899)"></div>
+          </div>
+        </div>
+
+      </div><!-- /materias-grid -->
+
+      <footer style="margin-top:40px">
+        <div>{ "módulo": "MIS_MATERIAS", "semestre": "2026-A", "estado": "EN_CURSO" }</div>
+      </footer>
+    </div><!-- /tab-materias -->
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--  TAB 3 : MI CARRERA                       -->
+    <!-- ══════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-carrera">
+      <header style="padding:30px 0 10px">
+        <h1
+          style="font-family:'Orbitron',monospace;font-size:clamp(1.5rem,4vw,2.8rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px;animation:glow 2s ease-in-out infinite alternate">
+          MI CARRERA</h1>
+        <p class="subtitle">Ingeniería Mecatrónica — Ruta académica 2026</p>
+        <div class="divider"></div>
+      </header>
+
+      <!-- Hero de carrera -->
+      <div class="carrera-hero">
+        <span class="carrera-icon">🤖</span>
+        <div class="carrera-title">INGENIERÍA MECATRÓNICA</div>
+        <div class="carrera-sub">> Robótica · Automatización · Sistemas Inteligentes</div>
+        <p style="margin-top:16px;color:#6a8a9a;font-size:0.9rem;max-width:600px;margin-inline:auto;line-height:1.6">
+          Carrera que integra mecánica, electrónica, computación y control para diseñar sistemas automatizados y robots
+          inteligentes del futuro.</p>
+      </div>
+
+      <!-- Métricas de carrera -->
+      <div class="panel" style="padding:20px;margin-bottom:24px">
+        <span class="panel-tag">CARRERA.stats</span>
+        <div class="grid-4" style="margin-top:10px">
+          <div class="metric">
+            <div class="metric-val" style="color:var(--cyan)">4°</div>
+            <div class="metric-lbl">SEMESTRE ACTUAL</div>
+            <div class="metric-bar">
+              <div class="progress-fill" style="--w:44%;background:var(--cyan)"></div>
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-val" style="color:var(--green)">9</div>
+            <div class="metric-lbl">SEMESTRES TOTALES</div>
+            <div class="metric-bar">
+              <div class="progress-fill" style="--w:100%;background:var(--green)"></div>
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-val" style="color:var(--pink)">8.4</div>
+            <div class="metric-lbl">PROMEDIO GENERAL</div>
+            <div class="metric-bar">
+              <div class="progress-fill" style="--w:84%;background:var(--pink)"></div>
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-val" style="color:#ffa500">2028</div>
+            <div class="metric-lbl">AÑO DE EGRESO</div>
+            <div class="metric-bar">
+              <div class="progress-fill" style="--w:55%;background:#ffa500"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan de estudios por semestre -->
+      <div class="section-title">PLAN DE ESTUDIOS</div>
+      <div class="semestres-grid">
+        <div class="semestre-card">
+          <div class="semestre-num">[ SEMESTRE 1 ]</div>
+          <ul>
+            <li>Cálculo Diferencial</li>
+            <li>Álgebra Lineal</li>
+            <li>Física I</li>
+            <li>Química General</li>
+            <li>Inglés I</li>
+          </ul>
+        </div>
+        <div class="semestre-card">
+          <div class="semestre-num">[ SEMESTRE 2 ]</div>
+          <ul>
+            <li>Cálculo Integral</li>
+            <li>Física II</li>
+            <li>Electrónica Básica</li>
+            <li>Programación I</li>
+            <li>Inglés II</li>
+          </ul>
+        </div>
+        <div class="semestre-card">
+          <div class="semestre-num">[ SEMESTRE 3 ]</div>
+          <ul>
+            <li>Ecuaciones Diferenciales</li>
+            <li>Circuitos Eléctricos</li>
+            <li>Programación II</li>
+            <li>Mecánica de Materiales</li>
+            <li>Francés I</li>
+          </ul>
+        </div>
+        <div class="semestre-card" style="border-color:rgba(0,245,255,0.35)">
+          <div class="semestre-num" style="color:var(--cyan)">[ SEMESTRE 4 · ACTUAL ]</div>
+          <ul>
+            <li>Control Automático</li>
+            <li>Electrónica Digital</li>
+            <li>Robótica I</li>
+            <li>Morfología</li>
+            <li>Geografía</li>
+          </ul>
+        </div>
+        <div class="semestre-card" style="opacity:.6">
+          <div class="semestre-num">[ SEMESTRE 5 ]</div>
+          <ul>
+            <li>Robótica II</li>
+            <li>Visión por Computadora</li>
+            <li>Sistemas Embebidos</li>
+            <li>Biología Aplicada</li>
+          </ul>
+        </div>
+        <div class="semestre-card" style="opacity:.6">
+          <div class="semestre-num">[ SEMESTRE 6 ]</div>
+          <ul>
+            <li>Inteligencia Artificial</li>
+            <li>Manufactura Avanzada</li>
+            <li>Instrumentación</li>
+            <li>Francés II</li>
+          </ul>
+        </div>
+        <div class="semestre-card" style="opacity:.5">
+          <div class="semestre-num">[ SEMESTRE 7 ]</div>
+          <ul>
+            <li>Proyecto Integrador I</li>
+            <li>IoT & Sistemas CPS</li>
+            <li>Automatización Industrial</li>
+          </ul>
+        </div>
+        <div class="semestre-card" style="opacity:.5">
+          <div class="semestre-num">[ SEMESTRE 8 ]</div>
+          <ul>
+            <li>Proyecto Integrador II</li>
+            <li>Emprendimiento Tech</li>
+            <li>Residencias Profesionales</li>
+          </ul>
+        </div>
+        <div class="semestre-card" style="opacity:.4">
+          <div class="semestre-num">[ SEMESTRE 9 ]</div>
+          <ul>
+            <li>Titulación</li>
+            <li>Servicio Social</li>
+            <li>Examen Profesional</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer style="margin-top:40px">
+        <div>{ "carrera": "ING_MECATRONICA", "institución": "TEC", "estado": "EN_CURSO" }</div>
+      </footer>
+    </div><!-- /tab-carrera -->
+
+  </div>
+
+  <!-- ── TRABAJOS / HOMEWORK DETAILS MODAL ── -->
+  <div class="modal-overlay" id="hw-modal" onclick="if(event.target===this) closeMateriaHw()">
+    <div class="modal-content" id="hw-modal-content">
+      <button class="modal-close-btn" onclick="closeMateriaHw()" aria-label="Cerrar modal">×</button>
+
+      <div class="modal-header">
+        <div class="modal-title" id="materia-modal-title">
+          <span>∑</span> MATEMÁTICAS
+        </div>
+        <div class="modal-subtitle" id="materia-modal-subtitle">NEXUS-EDU // HISTORIAL_TRABAJOS.log</div>
+      </div>
+
+      <!-- LISTA DE TRABAJOS REALIZADOS -->
+      <div class="hw-list-section">
+        <div class="hw-list-header">
+          <span>ACTIVIDADES REGISTRADAS</span>
+          <span style="font-size: 0.7rem; color: #5a7a8a;" id="materia-promedio-label">RENDIMIENTO: 0%</span>
+        </div>
+        <div class="hw-list" id="materia-hw-list">
+          <!-- Se inyecta dinámicamente con JS -->
+        </div>
+      </div>
+
+      <!-- REGISTRO DE TRABAJOS -->
+      <div class="hw-form-section">
+        <div class="hw-form-title" id="hw-form-title">REGISTRAR NUEVA ACTIVIDAD</div>
+        <form id="hw-add-form" onsubmit="submitHomework(event)">
+          <div class="hw-form-grid">
+            <div class="hw-input-group">
+              <label class="hw-label" for="hw-title">Nombre del Trabajo</label>
+              <input class="hw-input" type="text" id="hw-title" placeholder="Ej: Reporte 1, Examen, etc." required>
+            </div>
+            <div class="hw-input-group">
+              <label class="hw-label" for="hw-grade">Calificación (%)</label>
+              <input class="hw-input" type="number" id="hw-grade" min="0" max="100" placeholder="0-100" required>
+            </div>
+            <div class="hw-input-group">
+              <label class="hw-label" for="hw-date">Fecha</label>
+              <input class="hw-input" type="date" id="hw-date" required>
+            </div>
+          </div>
+          <!-- Fila de Carga de Imagen -->
+          <div class="hw-form-row-img" style="margin-top: 10px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px;">
+            <div class="hw-input-group" style="flex: 1;">
+              <label class="hw-label" for="hw-image">Imagen del Trabajo (Opcional)</label>
+              <input class="hw-input" type="file" id="hw-image" accept="image/*" onchange="handleFormImageChange(event)">
+            </div>
+            <div id="hw-form-img-preview-container" style="display: none; align-items: center; gap: 8px;">
+              <img id="hw-form-img-preview" src="" style="width: 40px; height: 40px; border-radius: 3px; border: 1px solid var(--accent-color, var(--cyan)); object-fit: cover;" />
+              <button type="button" onclick="clearFormImage()" class="hw-action-btn delete" style="padding: 4px; font-size: 0.65rem;" title="Eliminar imagen seleccionada">✕</button>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button type="submit" class="hw-submit-btn" id="hw-btn-submit" style="flex: 2;">GUARDAR EN EL SISTEMA // SUBMIT</button>
+            <button type="button" class="hw-submit-btn" id="hw-btn-cancel-edit" style="flex: 1; border-color: var(--pink); color: var(--pink); display: none;" onclick="cancelEditHomework()">CANCELAR EDICIÓN</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Input oculto para carga directa desde la fila -->
+  <input type="file" id="direct-image-input" accept="image/*" style="display:none;" onchange="handleDirectImageUpload(event)">
+
+  <!-- ── LIGHTBOX/PREVIEW MODAL ── -->
+  <div class="modal-overlay" id="lightbox-modal" onclick="if(event.target===this) closeLightbox()" style="z-index: 300;">
+    <div class="modal-content" style="max-width: 500px; padding: 16px; border-color: var(--accent-color, var(--cyan)); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+      <button class="modal-close-btn" onclick="closeLightbox()" aria-label="Cerrar lightbox">×</button>
+      <div class="modal-header" style="width: 100%; border-bottom: 1px solid rgba(0, 245, 255, 0.15); margin-bottom: 16px; padding-bottom: 8px;">
+        <div class="modal-title" id="lightbox-title" style="font-size: 1.1rem; text-transform: uppercase;">VISTA DE CAPTURA</div>
+      </div>
+      <img id="lightbox-img" src="" style="width: 100%; max-height: 60vh; object-fit: contain; border: 1px solid rgba(0, 245, 255, 0.2); border-radius: 4px; box-shadow: 0 0 15px rgba(0, 245, 255, 0.1);" />
+    </div>
+  </div>
+
+  <!-- ── PROFILE EDIT MODAL ── -->
+  <div class="modal-overlay" id="profile-modal" onclick="if(event.target===this) closeProfileEditModal()" style="z-index: 250;">
+    <div class="modal-content" style="max-width: 500px; border-color: var(--pink); padding: 24px; box-shadow: 0 0 30px rgba(255, 0, 168, 0.15);">
+      <button class="modal-close-btn" onclick="closeProfileEditModal()" aria-label="Cerrar modal de perfil">×</button>
+      <div class="modal-header" style="border-bottom: 1px solid rgba(255, 0, 168, 0.15); margin-bottom: 20px; padding-bottom: 12px;">
+        <div class="modal-title" style="color: var(--pink); font-size: 1.2rem; display: flex; align-items: center; gap: 10px;">
+          <span>⬡</span> CONFIGURAR PERFIL
+        </div>
+        <div class="modal-subtitle">NEXUS-SYS // CONFIG_PERFIL.cfg</div>
+      </div>
+      <form id="profile-edit-form" onsubmit="saveProfileData(event)">
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+          <div class="hw-input-group">
+            <label class="hw-label" for="profile-input-name">Nombre Completo</label>
+            <input class="hw-input" type="text" id="profile-input-name" required>
+          </div>
+          <div class="hw-input-group">
+            <label class="hw-label" for="profile-input-handle">Handle / Rol</label>
+            <input class="hw-input" type="text" id="profile-input-handle" placeholder="Ej: @diego.antunez · DEV_OPS" required>
+          </div>
+          <div class="hw-input-group">
+            <label class="hw-label" for="profile-input-bio">Biografía Profesional</label>
+            <textarea class="hw-input" id="profile-input-bio" rows="3" style="resize: none; font-family: inherit; line-height: 1.4;" required></textarea>
+          </div>
+          <div class="hw-input-group">
+            <label class="hw-label" for="profile-input-avatar">Foto de Avatar (Opcional)</label>
+            <input class="hw-input" type="file" id="profile-input-avatar" accept="image/*" onchange="handleProfileAvatarChange(event)">
+          </div>
+        </div>
+        <button type="submit" class="hw-submit-btn" style="border-color: var(--pink); color: var(--pink); margin-top: 8px;">GUARDAR CONFIGURACIÓN // AUTOSAVE</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ── TAB SWITCHER ── */
+    function showTab(tab) {
+      // Ocultar todos los paneles
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      // Desactivar todos los botones
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      // Mostrar el panel seleccionado
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('btn-' + tab).classList.add('active');
+      // Re-disparar animaciones de progress-fill en el tab activo
+      document.querySelectorAll('#tab-' + tab + ' .progress-fill').forEach(el => {
+        const w = el.style.getPropertyValue('--w') || el.style.width;
+        el.style.setProperty('--w', w);
+        el.style.width = '0';
+        void el.offsetWidth; // reflow
+        el.style.width = '';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── INTERACTIVE SUBJECT WORK LOG ── */
+    const SUBJECT_METADATA = {
+      matematicas: { name: 'MATEMÁTICAS', icon: '∑', color: 'var(--cyan)' },
+      ingles: { name: 'INGLÉS', icon: '🇺🇸', color: '#ffa500' },
+      frances: { name: 'FRANCÉS', icon: '🇫🇷', color: 'var(--pink)' },
+      quimica: { name: 'QUÍMICA', icon: '⚗️', color: '#a855f7' },
+      biologia: { name: 'BIOLOGÍA', icon: '🧬', color: 'var(--green)' },
+      geografia: { name: 'GEOGRAFÍA', icon: '🌍', color: '#22d3ee' },
+      morfologia: { name: 'MORFOLOGÍA', icon: '🔬', color: '#f472b6' }
+    };
+
+    // Datos por defecto de trabajos
+    const DEFAULT_HW_DATA = {
+      matematicas: [
+        { title: 'Taller de Álgebra Lineal', grade: 90, date: '2026-05-02' },
+        { title: 'Examen: Límites y Continuidad', grade: 85, date: '2026-05-10' }
+      ],
+      ingles: [
+        { title: 'Redacción: Ensayo Técnico', grade: 80, date: '2026-05-04' },
+        { title: 'Listening Comprehension Test', grade: 70, date: '2026-05-12' }
+      ],
+      frances: [
+        { title: 'Quiz: Conjugación Presente', grade: 62, date: '2026-05-08' }
+      ],
+      quimica: [
+        { title: 'Práctica de Laboratorio 1: Soluciones', grade: 70, date: '2026-05-11' }
+      ],
+      biologia: [
+        { title: 'Investigación: Células Procariotas', grade: 80, date: '2026-05-06' }
+      ],
+      geografia: [
+        { title: 'Reporte: Mapas y Coordenadas', grade: 68, date: '2026-05-05' }
+      ],
+      morfologia: [
+        { title: 'Dibujo: Estructura Ósea', grade: 73, date: '2026-05-09' }
+      ]
+    };
+
+    // Cargar desde localStorage o usar por defecto
+    let dbHomework = JSON.parse(localStorage.getItem('NEXUS_HW_DB')) || DEFAULT_HW_DATA;
+    let activeMateriaId = '';
+    let editingHwId = null;
+    let currentFormImageBase64 = null;
+    let directUploadHwId = null;
+    let directUploadMateriaId = null;
+
+    // Configuración y base de datos del Perfil del Usuario
+    const DEFAULT_PROFILE_DATA = {
+      name: "Diego Antúnez",
+      handle: "@diego.antunez · DEV_OPS",
+      bio: "Desarrollador de programas creador de codigos futuro ingeniero mecatronico con enfoque en robotica y sistemas automatizados",
+      avatar: null
+    };
+
+    let dbProfile = JSON.parse(localStorage.getItem('NEXUS_PROFILE_DB')) || DEFAULT_PROFILE_DATA;
+    let tempProfileAvatarBase64 = null;
+
+    // Renderizar datos del perfil de usuario
+    function renderProfile() {
+      document.getElementById('profile-name').textContent = dbProfile.name;
+      document.getElementById('profile-handle').textContent = dbProfile.handle;
+      document.getElementById('profile-bio').textContent = dbProfile.bio;
+      
+      const avatarEl = document.getElementById('profile-avatar');
+      if (dbProfile.avatar) {
+        avatarEl.innerHTML = `<img src="${dbProfile.avatar}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" alt="Avatar de ${dbProfile.name}" />`;
+        avatarEl.style.textShadow = 'none';
+        avatarEl.style.boxShadow = '0 0 20px var(--cyan)';
+      } else {
+        avatarEl.innerHTML = '⬡';
+        avatarEl.style.fontSize = '2.5rem';
+      }
+    }
+
+    // Modal de edición de perfil
+    function openProfileEditModal() {
+      document.getElementById('profile-input-name').value = dbProfile.name;
+      document.getElementById('profile-input-handle').value = dbProfile.handle;
+      document.getElementById('profile-input-bio').value = dbProfile.bio;
+      tempProfileAvatarBase64 = dbProfile.avatar;
+      
+      document.getElementById('profile-modal').classList.add('active');
+    }
+
+    // Cerrar modal de perfil
+    function closeProfileEditModal() {
+      document.getElementById('profile-modal').classList.remove('active');
+      document.getElementById('profile-edit-form').reset();
+    }
+
+    // Validación de error: tipo de archivo
+    function handleProfileAvatarChange(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      if (!file.type.startsWith('image/')) {
+        alert('ERROR DE SISTEMA: El archivo seleccionado no es una imagen válida.');
+        event.target.value = '';
+        return;
+      }
+      
+      processImageUpload(file, function(base64) {
+        tempProfileAvatarBase64 = base64;
+      });
+    }
+
+    // Guardar información del perfil con autoguardado
+    function saveProfileData(event) {
+      event.preventDefault();
+      dbProfile.name = document.getElementById('profile-input-name').value.trim();
+      dbProfile.handle = document.getElementById('profile-input-handle').value.trim();
+      dbProfile.bio = document.getElementById('profile-input-bio').value.trim();
+      dbProfile.avatar = tempProfileAvatarBase64;
+      
+      localStorage.setItem('NEXUS_PROFILE_DB', JSON.stringify(dbProfile));
+      addTerminalLog(`[SYS] Perfil de usuario configurado y guardado en local`);
+      
+      renderProfile();
+      closeProfileEditModal();
+    }
+
+    // Asegurar que cada trabajo existente tenga un ID único
+    Object.keys(dbHomework).forEach(materiaId => {
+      dbHomework[materiaId].forEach((w, index) => {
+        if (!w.id) {
+          // Usamos la marca de tiempo más el índice para asegurar unicidad
+          w.id = 'hw-' + (Date.now() + index) + '-' + Math.random().toString(36).substr(2, 9);
+        }
+      });
+    });
+    localStorage.setItem('NEXUS_HW_DB', JSON.stringify(dbHomework));
+
+    // Utilidad para redimensionar y comprimir imágenes con Canvas
+    function processImageUpload(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          
+          // Redimensionar a un máximo de 600px manteniendo relación de aspecto
+          const maxDim = 600;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          
+          // Exportar como JPEG con calidad 70% para optimizar tamaño en localStorage
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+          callback(compressedDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Gestionar imágenes en el Formulario Principal
+    function handleFormImageChange(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      if (!file.type.startsWith('image/')) {
+        alert('ERROR DE SISTEMA: El archivo seleccionado no es una imagen válida.');
+        event.target.value = '';
+        return;
+      }
+      
+      const meta = SUBJECT_METADATA[activeMateriaId];
+      const previewContainer = document.getElementById('hw-form-img-preview-container');
+      const previewImg = document.getElementById('hw-form-img-preview');
+      
+      if (meta) {
+        previewImg.style.borderColor = meta.color;
+      }
+      
+      processImageUpload(file, function(base64) {
+        currentFormImageBase64 = base64;
+        previewImg.src = base64;
+        previewContainer.style.display = 'flex';
+      });
+    }
+
+    function clearFormImage() {
+      currentFormImageBase64 = null;
+      document.getElementById('hw-image').value = '';
+      document.getElementById('hw-form-img-preview-container').style.display = 'none';
+      document.getElementById('hw-form-img-preview').src = '';
+    }
+
+    // Carga directa de imágenes desde la fila
+    function triggerDirectUpload(materiaId, hwId) {
+      directUploadMateriaId = materiaId;
+      directUploadHwId = hwId;
+      document.getElementById('direct-image-input').click();
+    }
+
+    function handleDirectImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file || !directUploadHwId || !directUploadMateriaId) return;
+
+      if (!file.type.startsWith('image/')) {
+        alert('ERROR DE SISTEMA: El archivo seleccionado no es una imagen válida.');
+        event.target.value = '';
+        return;
+      }
+
+      processImageUpload(file, function(base64) {
+        const works = dbHomework[directUploadMateriaId] || [];
+        const item = works.find(w => w.id === directUploadHwId);
+        if (item) {
+          item.image = base64;
+          localStorage.setItem('NEXUS_HW_DB', JSON.stringify(dbHomework));
+          addTerminalLog(`[SYS] Imagen adjuntada a "${item.title}"`);
+          
+          if (activeMateriaId === directUploadMateriaId) {
+            renderHwList();
+          }
+        }
+        // Limpiar
+        document.getElementById('direct-image-input').value = '';
+        directUploadHwId = null;
+        directUploadMateriaId = null;
+      });
+    }
+
+    // Lightbox / Visor de Imágenes
+    function openLightbox(imgSrc, title) {
+      const meta = SUBJECT_METADATA[activeMateriaId];
+      const lightbox = document.getElementById('lightbox-modal');
+      lightbox.style.setProperty('--accent-color', meta ? meta.color : 'var(--cyan)');
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-img').src = imgSrc;
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('active');
+    }
+
+    // Flujos de Edición y Eliminación
+    function startEditHomework(hwId) {
+      editingHwId = hwId;
+      const works = dbHomework[activeMateriaId] || [];
+      const item = works.find(w => w.id === hwId);
+      if (!item) return;
+
+      // Cargar datos en el formulario
+      document.getElementById('hw-title').value = item.title;
+      document.getElementById('hw-grade').value = item.grade;
+      document.getElementById('hw-date').value = item.date;
+
+      if (item.image) {
+        currentFormImageBase64 = item.image;
+        document.getElementById('hw-form-img-preview').src = item.image;
+        document.getElementById('hw-form-img-preview-container').style.display = 'flex';
+      } else {
+        clearFormImage();
+      }
+
+      // Cambiar encabezado y botones
+      document.getElementById('hw-form-title').textContent = 'MODIFICAR ACTIVIDAD // EDIT MODE';
+      document.getElementById('hw-btn-submit').textContent = 'ACTUALIZAR EN EL SISTEMA // UPDATE';
+      document.getElementById('hw-btn-cancel-edit').style.display = 'block';
+
+      // Enfocar input
+      document.getElementById('hw-title').focus();
+    }
+
+    function cancelEditHomework() {
+      editingHwId = null;
+      clearFormImage();
+      document.getElementById('hw-add-form').reset();
+      
+      // Restaurar valores por defecto del input date (hoy)
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('hw-date').value = today;
+
+      document.getElementById('hw-form-title').textContent = 'REGISTRAR NUEVA ACTIVIDAD';
+      document.getElementById('hw-btn-submit').textContent = 'GUARDAR EN EL SISTEMA // SUBMIT';
+      document.getElementById('hw-btn-cancel-edit').style.display = 'none';
+    }
+
+    function deleteHomework(hwId) {
+      if (!confirm('¿Seguro que deseas eliminar esta actividad?')) return;
+      const works = dbHomework[activeMateriaId] || [];
+      const index = works.findIndex(w => w.id === hwId);
+      if (index === -1) return;
+
+      const deletedTitle = works[index].title;
+      works.splice(index, 1);
+      localStorage.setItem('NEXUS_HW_DB', JSON.stringify(dbHomework));
+      
+      addTerminalLog(`[SYS] Actividad eliminada de ${SUBJECT_METADATA[activeMateriaId].name}: "${deletedTitle}"`, 'log-warn');
+      
+      if (editingHwId === hwId) {
+        cancelEditHomework();
+      }
+      
+      renderHwList();
+    }
+
+    function openMateriaHw(materiaId) {
+      activeMateriaId = materiaId;
+      const meta = SUBJECT_METADATA[materiaId];
+      if (!meta) return;
+
+      const modal = document.getElementById('hw-modal');
+      const modalContent = document.getElementById('hw-modal-content');
+
+      // Aplicar color acento dinámico
+      modalContent.style.setProperty('--accent-color', meta.color);
+
+      // Actualizar encabezado del modal
+      document.getElementById('materia-modal-title').innerHTML = `<span>${meta.icon}</span> ${meta.name}`;
+
+      // Cancelar cualquier edición anterior y limpiar el formulario
+      cancelEditHomework();
+
+      // Renderizar los trabajos de la materia
+      renderHwList();
+
+      // Abrir modal
+      modal.classList.add('active');
+    }
+
+    function closeMateriaHw() {
+      document.getElementById('hw-modal').classList.remove('active');
+      activeMateriaId = '';
+    }
+
+    function renderHwList() {
+      const container = document.getElementById('materia-hw-list');
+      const works = dbHomework[activeMateriaId] || [];
+      const meta = SUBJECT_METADATA[activeMateriaId];
+
+      if (works.length === 0) {
+        container.innerHTML = '<div class="hw-empty-msg">> No hay trabajos registrados en esta materia.</div>';
+        document.getElementById('materia-promedio-label').textContent = 'RENDIMIENTO: 0%';
+        
+        // CORRECCIÓN DE BUG: Sincronizar tarjeta principal a 0% cuando se borran todos los trabajos
+        const labelVal = document.getElementById('grade-val-' + activeMateriaId);
+        const barFill = document.getElementById('grade-bar-' + activeMateriaId);
+        if (labelVal && barFill) {
+          labelVal.textContent = '0%';
+          barFill.style.setProperty('--w', '0%');
+          barFill.style.width = '0%';
+        }
+        return;
+      }
+
+      // Ordenar por fecha descendente
+      works.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      let totalGrade = 0;
+      let html = '';
+
+      works.forEach(w => {
+        totalGrade += Number(w.grade);
+        
+        // Determinar miniatura o cuadro de carga rápida
+        const hasImg = w.image ? true : false;
+        const imgHtml = hasImg 
+          ? `<div class="hw-item-thumb" onclick="openLightbox('${w.image}', '${escapeHtml(w.title)}')">
+               <img src="${w.image}" alt="Miniatura de ${escapeHtml(w.title)}" />
+             </div>`
+          : `<div class="hw-item-thumb empty" onclick="triggerDirectUpload('${activeMateriaId}', '${w.id}')" title="Agregar Imagen a esta Actividad">
+               <span>+ 📸</span>
+             </div>`;
+
+        html += `
+          <div class="hw-item" id="item-${w.id}">
+            ${imgHtml}
+            <div class="hw-item-left">
+              <div class="hw-item-title">${escapeHtml(w.title)}</div>
+              <div class="hw-item-meta">REGISTRADO: ${w.date}</div>
+            </div>
+            <div class="hw-item-right" style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+              <span class="hw-item-grade" style="color: ${Number(w.grade) >= 70 ? 'var(--green)' : 'var(--pink)'}">${w.grade}%</span>
+              <div class="hw-item-actions">
+                <button type="button" class="hw-action-btn edit" onclick="startEditHomework('${w.id}')" title="Editar Trabajo">✎</button>
+                <button type="button" class="hw-action-btn delete" onclick="deleteHomework('${w.id}')" title="Eliminar Trabajo">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // Recalcular promedio
+      const avg = Math.round(totalGrade / works.length);
+      document.getElementById('materia-promedio-label').textContent = `RENDIMIENTO GENERAL: ${avg}%`;
+
+      // Actualizar tarjeta en la cuadrícula principal
+      const labelVal = document.getElementById('grade-val-' + activeMateriaId);
+      const barFill = document.getElementById('grade-bar-' + activeMateriaId);
+      if (labelVal && barFill) {
+        labelVal.textContent = `${avg}%`;
+        barFill.style.setProperty('--w', `${avg}%`);
+        barFill.style.width = `${avg}%`;
+      }
+    }
+
+    function submitHomework(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('hw-title');
+      const gradeInput = document.getElementById('hw-grade');
+      const dateInput = document.getElementById('hw-date');
+
+      const title = titleInput.value.trim();
+      const grade = parseInt(gradeInput.value);
+      const date = dateInput.value;
+
+      if (!title || isNaN(grade) || !date) return;
+
+      if (!dbHomework[activeMateriaId]) {
+        dbHomework[activeMateriaId] = [];
+      }
+
+      if (editingHwId) {
+        // Modo Edición
+        const item = dbHomework[activeMateriaId].find(w => w.id === editingHwId);
+        if (item) {
+          item.title = title;
+          item.grade = grade;
+          item.date = date;
+          item.image = currentFormImageBase64;
+          addTerminalLog(`[SYS] Actividad actualizada en ${SUBJECT_METADATA[activeMateriaId].name}: "${title}" (${grade}%)`);
+        }
+        cancelEditHomework();
+      } else {
+        // Modo Creación
+        const newId = 'hw-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+        dbHomework[activeMateriaId].push({
+          id: newId,
+          title,
+          grade,
+          date,
+          image: currentFormImageBase64
+        });
+        
+        addTerminalLog(`[SYS] Actividad registrada en ${SUBJECT_METADATA[activeMateriaId].name}: "${title}" (${grade}%)`);
+        
+        // Resetear inputs principales
+        titleInput.value = '';
+        gradeInput.value = '';
+        clearFormImage();
+        
+        // Asignar hoy al input date por comodidad
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        
+        titleInput.focus();
+      }
+
+      // Guardar base de datos
+      localStorage.setItem('NEXUS_HW_DB', JSON.stringify(dbHomework));
+      
+      // Renderizar de nuevo
+      renderHwList();
+    }
+
+    // Helper para añadir registros al terminal log de forma reactiva
+    function addTerminalLog(msg, cls = 'log-sys') {
+      const termLog = document.getElementById('term-log');
+      if (!termLog) return;
+      const ts = new Date().toTimeString().slice(0, 8);
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.style.animationDelay = '0s';
+      line.innerHTML = `<span class="log-time">[${ts}]</span> <span class="${cls}">${msg}</span>`;
+      termLog.appendChild(line);
+
+      // Mantener scroll abajo del terminal
+      const termPanel = termLog.parentElement;
+      termPanel.scrollTop = termPanel.scrollHeight;
+    }
+
+    // Sanear entradas
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    // Inicializar rendimientos iniciales en la UI al cargar
+    function syncInitialGrades() {
+      Object.keys(dbHomework).forEach(materiaId => {
+        const works = dbHomework[materiaId] || [];
+        if (works.length > 0) {
+          const total = works.reduce((sum, w) => sum + Number(w.grade), 0);
+          const avg = Math.round(total / works.length);
+          const labelVal = document.getElementById('grade-val-' + materiaId);
+          const barFill = document.getElementById('grade-bar-' + materiaId);
+          if (labelVal && barFill) {
+            labelVal.textContent = `${avg}%`;
+            barFill.style.setProperty('--w', `${avg}%`);
+            barFill.style.width = `${avg}%`;
+          }
+        }
+      });
+    }
+
+    // Ejecutar sincronizaciones de base de datos e interfaz al inicio
+    setTimeout(() => {
+      syncInitialGrades();
+      renderProfile();
+    }, 100);
+
+    // TASKS DATA (Cargar desde localStorage o inicializar con valores por defecto)
+    const DEFAULT_WEEK_TASKS = [
+      { text: 'Revisar la pagina web ', p: 'high', done: false },
+      { text: 'Estudiar los errores del sitio web', p: 'high', done: false },
+      { text: 'Correguir los errores del sitio web ', p: 'med', done: false },
+      { text: 'Reunión diseño de la pagina y el sitio web ', p: 'high', done: false },
+      { text: 'Revisar los cursos de inversión que tengo pendientes en YOUTUBE', p: 'med', done: false },
+      { text: 'Escribir los avances de dia a dia ', p: 'low', done: false },
+    ];
+    const DEFAULT_FUTURE_TASKS = [
+      { text: 'verla pagina terminada, megustaria terminarla pronto  ', p: 'high', done: false },
+      { text: 'ver si algo le falta o quiero cambiar en el diseño', p: 'med', done: false },
+      { text: 'Actualizar la pagina co el tiempo', p: 'low', done: false },
+      { text: 'Ser mas constante en mi vida personal y profesional', p: 'med', done: false },
+      { text: 'Renovar la pagina a los sistemas mas actualizados para dar un mejor servicio', p: 'high', done: false },
+      { text: 'Organizar documentación del sistema', p: 'low', done: false },
+    ];
+
+    let dbTasks = JSON.parse(localStorage.getItem('NEXUS_TASKS_DB')) || {
+      week: DEFAULT_WEEK_TASKS,
+      future: DEFAULT_FUTURE_TASKS
+    };
+
+    function renderTasks(containerId, taskKey) {
+      const c = document.getElementById(containerId);
+      c.innerHTML = ''; // Limpiar contenedor
+      const tasks = dbTasks[taskKey] || [];
+      tasks.forEach((t, i) => {
+        const d = document.createElement('div');
+        d.className = 'task-item' + (t.done ? ' done' : '');
+        d.innerHTML = `
+          <div class="task-check" id="chk-${containerId}-${i}">✓</div>
+          <div class="task-text">${t.text}</div>
+          <span class="badge ${t.p}">${t.p === 'high' ? 'ALTA' : t.p === 'med' ? 'MEDIA' : 'BAJA'}</span>`;
+        
+        d.addEventListener('click', () => {
+          t.done = !t.done;
+          d.classList.toggle('done');
+          
+          // Autoguardado en localStorage
+          localStorage.setItem('NEXUS_TASKS_DB', JSON.stringify(dbTasks));
+          
+          // Feedback reactivo en el terminal
+          addTerminalLog(`[SYS] Tarea "${t.text.trim()}" marcada como ${t.done ? 'COMPLETADA' : 'PENDIENTE'}`);
+        });
+        c.appendChild(d);
+      });
+    }
+    
+    // Renderizar tareas iniciales
+    renderTasks('tasks-week', 'week');
+    renderTasks('tasks-future', 'future');
+
+    // TERMINAL LOG
+    const logs = [
+      { cls: 'log-sys', msg: '[SYS] Sistema NEXUS iniciado correctamente' },
+      { cls: 'log-info', msg: '[INFO] Cargando perfil de usuario: diegoantunez' },
+      { cls: 'log-info', msg: '[INFO] 6 metas activas detectadas — sincronizando' },
+      { cls: 'log-sys', msg: '[SYS] Conexión con base de datos: OK' },
+      { cls: 'log-warn', msg: '[WARN] Meta "Revisar los cursos de inversión que tengo pendientes en YOUTUBE" — 3 días restantes' },
+      { cls: 'log-info', msg: '[INFO] Racha activa: 4 días consecutivos ✓' },
+      { cls: 'log-sys', msg: '[SYS] Generando reporte semanal...' },
+      { cls: 'log-info', msg: '[INFO] 18 tareas en cola — prioridad media/alta' },
+    ];
+    const termLog = document.getElementById('term-log');
+    const now = new Date();
+    logs.forEach((l, i) => {
+      setTimeout(() => {
+        const t = new Date(now.getTime() - (logs.length - i) * 60000 * 3);
+        const ts = t.toTimeString().slice(0, 8);
+        const line = document.createElement('div');
+        line.className = 'log-line';
+        line.style.animationDelay = '0s';
+        line.innerHTML = `<span class="log-time">[${ts}]</span> <span class="${l.cls}">${l.msg}</span>`;
+        termLog.appendChild(line);
+      }, i * 300);
+    });
+
+    // Progress bars init
+    document.querySelectorAll('.progress-fill').forEach(el => {
+      const w = el.style.getPropertyValue('--w');
+      el.style.setProperty('--w', w);
+    });
+  </script>
+</body>
+
+</html>
